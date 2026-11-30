@@ -39,7 +39,6 @@ export default function Nav() {
             <small>{String(i + 1).padStart(2, "0")}</small>{l.label}
           </Link>
         ))}
-        <Link href="/contact" className="nav-cta" data-cursor="Talk">Contact</Link>
       </nav>
       <button className="burger" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
         <i /><i />
