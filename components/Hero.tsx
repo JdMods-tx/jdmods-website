@@ -21,18 +21,16 @@ export default function Hero({ tagline, image }: { tagline?: string; image?: str
   return (
     <section ref={root} className={styles.hero}>
       <motion.div className={styles.bg} style={{ y: bgY }} aria-hidden>
-        {image ? (
-          <div className={styles.photo}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={image} alt="" />
-          </div>
-        ) : (
-          <div className={styles.atmos}>
-            <i className={`${styles.streak} ${styles.s1}`} />
-            <i className={`${styles.streak} ${styles.s2}`} />
-            <i className={`${styles.streak} ${styles.s3}`} />
-          </div>
-        )}
+        <video
+          className={styles.video}
+          src="/hero.mp4"
+          poster={image ?? undefined}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        />
       </motion.div>
       <div className={styles.shade} aria-hidden />
 
