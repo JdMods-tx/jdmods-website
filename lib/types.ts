@@ -13,6 +13,24 @@ export type Vehicle = {
   image?: string | null;
 };
 
+export type StorySpan = { _key: string; text: string; marks?: string[] };
+
+export type StoryBlock = {
+  _key: string;
+  _type: string;
+  style?: string;
+  listItem?: "bullet" | "number";
+  children?: StorySpan[];
+};
+
+export type VehicleDetail = Vehicle & {
+  mileage?: string;
+  paymentUrl?: string | null;
+  gallery: string[];
+  story: StoryBlock[];
+  specs: { label: string; value: string }[];
+};
+
 export type Stat = { label: string; value: number; suffix?: string };
 
 export type SiteSettings = {

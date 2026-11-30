@@ -24,5 +24,9 @@ export const fallbackSettings: SiteSettings = {
   ],
   marquee: ["S15", "JZA80", "BNR34", "FD3S", "NA1", "AE86", "EK9", "CT9A", "Z33", "GC8", "R32", "DC2"],
   contact: { email: "jdmods.tx@gmail.com" },
-  socials: [],
+  socials: [
+    { label: "TikTok", url: "https://www.tiktok.com/@jdmodstx" },
+    { label: "Instagram", url: "https://www.instagram.com/jdmods_tx" },
+    { label: "Twitter", url: "https://x.com/jdmodstx" },
+  ],
 };

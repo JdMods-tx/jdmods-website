@@ -1,7 +1,7 @@
 import { createClient } from "next-sanity";
 import { cache } from "react";
 import { fallbackSettings, fallbackVehicles } from "./fallback";
-import type { SiteSettings, Vehicle } from "./types";
+import type { SiteSettings, Vehicle, VehicleDetail } from "./types";
 
 export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -10,10 +10,10 @@ const client = projectId
   ? createClient({ projectId, dataset, apiVersion: "2025-01-01", useCdn: true })
   : null;
 
-async function load<T>(query: string, fallback: T): Promise<T> {
+async function load<T>(query: string, fallback: T, params: Record<string, string> = {}): Promise<T> {
   if (!client) return fallback;
   try {
-    const res = await client.fetch<T>(query, {}, { next: { revalidate: 60 } });
+    const res = await client.fetch<T>(query, params, { next: { revalidate: 60 } });
     if (res == null || (Array.isArray(res) && res.length === 0)) return fallback;
     return res;
   } catch {
@@ -40,6 +40,31 @@ export const getAllVehicles = cache(() =>
   ),
 );
 
+const VEHICLE_DETAIL = `*[_type == "vehicle" && slug.current == $slug][0]{
+  _id, title, "slug": slug.current, chassis, year, make, engine, power,
+  drivetrain, mileage, status, price, paymentUrl,
+  "image": gallery[0].asset->url + "?w=1400&auto=format",
+  "gallery": gallery[].asset->url,
+  story,
+  specs[]{label, value}
+}`;
+
+export const getVehicle = cache(async (slug: string): Promise<VehicleDetail | null> => {
+  const v = await load<Partial<VehicleDetail> | null>(VEHICLE_DETAIL, null, { slug });
+  if (v) {
+    return {
+      ...v,
+      gallery: v.gallery ?? [],
+      story: v.story ?? [],
+      specs: (v.specs ?? []).filter((s) => s.label && s.value),
+    } as VehicleDetail;
+  }
+  // Placeholder cars only resolve while the whole site is still showing placeholders.
+  const all = await getAllVehicles();
+  const ph = all === fallbackVehicles ? fallbackVehicles.find((x) => x.slug === slug) : undefined;
+  return ph ? { ...ph, gallery: [], story: [], specs: [] } : null;
+});
+
 export const getSettings = cache(async () => {
   const s = await load<Partial<SiteSettings> | null>(
     `*[_type == "siteSettings"][0]{
@@ -55,6 +80,6 @@ export const getSettings = cache(async () => {
     stats: s?.stats?.length ? s.stats : fallbackSettings.stats,
     marquee: s?.marquee?.length ? s.marquee : fallbackSettings.marquee,
     contact: { ...fallbackSettings.contact, ...(s?.contact ?? {}) },
-    socials: s?.socials ?? [],
+    socials: s?.socials?.length ? s.socials : fallbackSettings.socials,
   } as SiteSettings;
 });

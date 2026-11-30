@@ -19,6 +19,11 @@ export const vehicle = defineType({
       options: { list: ["available", "incoming", "sold"], layout: "radio" },
     }),
     defineField({ name: "price", type: "number", description: "Leave empty to show “Inquire”" }),
+    defineField({
+      name: "paymentUrl", title: "Payment link", type: "url",
+      description: "Checkout link for this car (e.g. a Stripe, PayPal or Shopify payment link). Shows a “Buy now” button on the vehicle page. Leave empty to hide it.",
+      validation: (r) => r.uri({ scheme: ["https"] }),
+    }),
     defineField({ name: "featured", type: "boolean", initialValue: false, description: "Show on the homepage garage" }),
     defineField({ name: "gallery", type: "array", of: [defineArrayMember({ type: "image", options: { hotspot: true } })] }),
     defineField({ name: "story", type: "array", of: [defineArrayMember({ type: "block" })] }),

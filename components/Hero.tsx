@@ -46,7 +46,7 @@ export default function Hero({ tagline, image }: { tagline?: string; image?: str
           {tagline}
         </motion.p>
         <motion.div className={styles.actions} {...reveal(0.5)}>
-          <Link href="/#garage" className={styles.primary} data-cursor="Garage">
+          <Link href="/inventory" className={styles.primary} data-cursor="Garage">
             View inventory
           </Link>
           <Link href="/#process" className={styles.secondary} data-cursor="Import">
@@ -56,7 +56,7 @@ export default function Hero({ tagline, image }: { tagline?: string; image?: str
       </motion.div>
 
       <nav className={styles.strip} aria-label="Quick links">
-        <Link href="/#garage" data-cursor="Go">
+        <Link href="/inventory" data-cursor="Go">
           Inventory <span className={styles.arrow}>→</span>
         </Link>
         <Link href="/#process" data-cursor="Go">
