@@ -209,3 +209,22 @@ em { font-style: normal; color: var(--red); }
 .nf-title { margin: 0; font: 600 clamp(48px, 7vw, 112px)/.95 var(--font-display); text-transform: uppercase; }
 .nf .vd-btn { width: fit-content; }
 @media (max-width: 900px) { .vd-layout { grid-template-columns: 1fr; } .vd-info { position: static; } }
+/* 3D viewer */
+.vd-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.vd-tabs button { padding: 10px 18px; border: 1px solid var(--line); font: 600 13px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); transition: color .2s, background .2s, border-color .2s; }
+.vd-tabs button:hover { color: var(--ink); border-color: rgba(255,255,255,.35); }
+.vd-tabs button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.vd-viewer { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(60% 60% at 50% 62%, rgba(4,38,87,.6), transparent 75%), #090c12; touch-action: pan-y; cursor: grab; }
+.vd-viewer.grabbing { cursor: grabbing; }
+.vd-viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vd-viewer-fail { display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); }
+.vd-caption { margin: 12px 0 0; font: 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.bl { position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid #fff; border-radius: 50%; background: var(--red); color: #fff; font: 600 12px var(--font-body); animation: ping 2.4s infinite; transition: opacity .2s; }
+.bl[data-hidden="true"] { opacity: 0; pointer-events: none; }
+.bl.on { background: #fff; color: #000; }
+.bl span { position: absolute; left: 36px; top: 50%; transform: translateY(-50%); padding: 6px 10px; background: rgba(5,7,11,.92); border: 1px solid var(--line); color: var(--ink); font: 600 12px var(--font-body); letter-spacing: .06em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.bl.on span { opacity: 1; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(214,11,30,.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(214,11,30,0); } }
+.vd-specs div { transition: background .2s; }
+.vd-specs div.on { background: rgba(214,11,30,.14); }
+.vd-specs dt b { margin-right: 10px; color: var(--red); font-weight: 600; }

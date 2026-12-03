@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import StoryText from "@/components/StoryText";
 import VehicleCard from "@/components/VehicleCard";
-import VehicleGallery from "@/components/VehicleGallery";
+import VehicleStage, { type StageRow } from "@/components/VehicleStage";
 import { getAllVehicles, getSettings, getVehicle } from "@/lib/sanity";
 
 export const instant = false;
@@ -31,15 +31,15 @@ export default async function VehiclePage({ params }: Props) {
 
   const more = all.filter((x) => x._id !== v._id && x.status !== "sold").slice(0, 3);
 
-  const rows = [
-    { label: "Chassis", value: v.chassis },
-    { label: "Year", value: v.year ? String(v.year) : "" },
+  const rows: StageRow[] = ([
+    { label: "Chassis", value: v.chassis, anchor: "chassis" },
+    { label: "Year", value: v.year ? String(v.year) : "", anchor: "year" },
     { label: "Make", value: v.make ?? "" },
-    { label: "Engine", value: v.engine ?? "" },
-    { label: "Power", value: v.power ?? "" },
-    { label: "Drivetrain", value: v.drivetrain ?? "" },
-    { label: "Mileage", value: v.mileage ?? "" },
-  ]
+    { label: "Engine", value: v.engine ?? "", anchor: "engine" },
+    { label: "Power", value: v.power ?? "", anchor: "power" },
+    { label: "Drivetrain", value: v.drivetrain ?? "", anchor: "drivetrain" },
+    { label: "Mileage", value: v.mileage ?? "", anchor: "mileage" },
+  ] satisfies StageRow[])
     .filter((r) => r.value)
     .concat(v.specs);
 
@@ -58,24 +58,20 @@ export default async function VehiclePage({ params }: Props) {
     <div className="vd">
       <Link href="/inventory" className="vd-back" data-cursor="Back">← Back to inventory</Link>
 
-      <div className="vd-layout">
-        <VehicleGallery images={v.gallery} title={v.title} chassis={v.chassis} />
-
-        <aside className="vd-info">
-          <span className={`vd-status ${v.status}`}>{STATUS_LABEL[v.status]}</span>
-          <h1 className="vd-title">{v.title}</h1>
-          <p className="vd-sub">{[v.chassis, v.year].filter(Boolean).join(" · ")}</p>
-          <p className="vd-price">{price}</p>
-
-          <dl className="vd-specs">
-            {rows.map((r) => (
-              <div key={r.label}>
-                <dt>{r.label}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-
+      <VehicleStage
+        images={v.gallery}
+        title={v.title}
+        chassis={v.chassis}
+        rows={rows}
+        head={
+          <>
+            <span className={`vd-status ${v.status}`}>{STATUS_LABEL[v.status]}</span>
+            <h1 className="vd-title">{v.title}</h1>
+            <p className="vd-sub">{[v.chassis, v.year].filter(Boolean).join(" · ")}</p>
+            <p className="vd-price">{price}</p>
+          </>
+        }
+        actions={
           <div className="vd-cta">
             {canBuy && (
               <a className="vd-btn" href={v.paymentUrl!} target="_blank" rel="noopener noreferrer" data-cursor="Pay">
@@ -93,8 +89,8 @@ export default async function VehiclePage({ params }: Props) {
               </a>
             )}
           </div>
-        </aside>
-      </div>
+        }
+      />
 
       {v.story.length > 0 && (
         <section className="vd-story">
