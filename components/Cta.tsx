@@ -21,7 +21,7 @@ export default function Cta() {
         onMouseLeave={() => { x.set(0); y.set(0); }}
         className="magnet"
       >
-        <Link href="/contact" className="cta-btn" data-cursor="Go">Start an inquiry</Link>
+        <Link href="/inventory" className="cta-btn" data-cursor="Go">View Inventory</Link>
       </motion.div>
     </section>
   );

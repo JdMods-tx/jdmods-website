@@ -58,7 +58,7 @@ export default function Hero({ tagline, image }: { tagline?: string; image?: str
           Inventory <span className={styles.arrow}>→</span>
         </Link>
         <Link href="/#process" data-cursor="Go">
-          Import a car <span className={styles.arrow}>→</span>
+          Learn our history <span className={styles.arrow}>→</span>
         </Link>
         <Link href="/#contact" data-cursor="Go">
           Start an inquiry <span className={styles.arrow}>→</span>
