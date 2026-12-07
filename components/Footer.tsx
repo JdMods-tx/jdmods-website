@@ -23,10 +23,9 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
         <div>
           <h4>Index</h4>
           <Link href="/inventory">Inventory</Link>
-          <Link href="/import">Import</Link>
           <Link href="/parts">Parts</Link>
-          <Link href="/builds">Builds</Link>
           <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
           <Link href="/studio">Admin Portal</Link>
         </div>
         {socials.length > 0 && (
