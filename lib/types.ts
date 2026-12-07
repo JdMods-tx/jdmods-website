@@ -31,6 +31,31 @@ export type VehicleDetail = Vehicle & {
   specs: { label: string; value: string }[];
 };
 
+export type PartCondition = "new" | "used" | "refurbished";
+
+export type Part = {
+  _id: string;
+  title: string;
+  slug: string;
+  category: string;
+  brand?: string;
+  partNumber?: string;
+  condition: PartCondition;
+  status: "available" | "incoming" | "sold";
+  year?: number;
+  fits?: string[];
+  origin?: string;
+  price?: number | null;
+  image?: string | null;
+};
+
+export type PartDetail = Part & {
+  paymentUrl?: string | null;
+  gallery: string[];
+  description: StoryBlock[];
+  specs: { label: string; value: string }[];
+};
+
 export type Stat = { label: string; value: number; suffix?: string };
 
 export type SiteSettings = {

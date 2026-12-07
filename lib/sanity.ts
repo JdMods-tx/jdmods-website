@@ -1,7 +1,7 @@
 import { createClient } from "next-sanity";
 import { cache } from "react";
-import { fallbackSettings, fallbackVehicles } from "./fallback";
-import type { SiteSettings, Vehicle, VehicleDetail } from "./types";
+import { fallbackParts, fallbackSettings, fallbackVehicles } from "./fallback";
+import type { Part, PartDetail, SiteSettings, Vehicle, VehicleDetail } from "./types";
 
 export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -63,6 +63,50 @@ export const getVehicle = cache(async (slug: string): Promise<VehicleDetail | nu
   const all = await getAllVehicles();
   const ph = all === fallbackVehicles ? fallbackVehicles.find((x) => x.slug === slug) : undefined;
   return ph ? { ...ph, gallery: [], story: [], specs: [] } : null;
+});
+
+const PART_FIELDS = `
+  _id, title, "slug": slug.current, category, brand, partNumber,
+  condition, status, year, fits, origin, price,
+  "image": gallery[0].asset->url + "?w=1400&auto=format"`;
+
+export const getFeaturedParts = cache(() =>
+  load<Part[]>(
+    `*[_type == "part" && featured == true] | order(_createdAt desc)[0...8]{${PART_FIELDS}}`,
+    fallbackParts,
+  ),
+);
+
+export const getAllParts = cache(() =>
+  load<Part[]>(
+    `*[_type == "part"] | order(_createdAt desc){${PART_FIELDS}}`,
+    fallbackParts,
+  ),
+);
+
+const PART_DETAIL = `*[_type == "part" && slug.current == $slug][0]{
+  _id, title, "slug": slug.current, category, brand, partNumber,
+  condition, status, year, fits, origin, price, paymentUrl,
+  "image": gallery[0].asset->url + "?w=1400&auto=format",
+  "gallery": gallery[].asset->url,
+  description,
+  specs[]{label, value}
+}`;
+
+export const getPart = cache(async (slug: string): Promise<PartDetail | null> => {
+  const p = await load<Partial<PartDetail> | null>(PART_DETAIL, null, { slug });
+  if (p) {
+    return {
+      ...p,
+      gallery: p.gallery ?? [],
+      description: p.description ?? [],
+      specs: (p.specs ?? []).filter((s) => s.label && s.value),
+    } as PartDetail;
+  }
+  // Placeholder parts only resolve while the whole site is still showing placeholders.
+  const all = await getAllParts();
+  const ph = all === fallbackParts ? fallbackParts.find((x) => x.slug === slug) : undefined;
+  return ph ?? null;
 });
 
 export const getSettings = cache(async () => {
