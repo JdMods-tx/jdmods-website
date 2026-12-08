@@ -52,18 +52,6 @@ export default function Hero({ tagline, image }: { tagline?: string; image?: str
           </Link>
         </motion.div>
       </motion.div>
-
-      <nav className={styles.strip} aria-label="Quick links">
-        <Link href="/inventory" data-cursor="Go">
-          Inventory <span className={styles.arrow}>→</span>
-        </Link>
-        <Link href="/#process" data-cursor="Go">
-          Learn our history <span className={styles.arrow}>→</span>
-        </Link>
-        <Link href="/#contact" data-cursor="Go">
-          Start an inquiry <span className={styles.arrow}>→</span>
-        </Link>
-      </nav>
     </section>
   );
 }
