@@ -50,8 +50,8 @@ em { font-style: normal; color: var(--red); }
 .btn-ghost:hover { background: rgba(255,255,255,.1); }
 
 /* nav */
-.nav { position: fixed; z-index: 60; inset: 0 0 auto 0; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); transition: background .3s, padding .3s, backdrop-filter .3s; }
-.nav.solid { background: rgba(7,9,13,.72); backdrop-filter: blur(14px); padding-block: 10px; border-bottom: 1px solid var(--line); }
+.nav { position: fixed; z-index: 60; inset: 0 0 auto 0; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--pad); background: rgba(7,9,13,.72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); transition: background .3s, padding .3s, backdrop-filter .3s; }
+.nav.solid { padding-block: 10px; }
 .brand { display: flex; align-items: center; gap: 12px; font: 400 26px var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
 .brand img { height: 44px; width: auto; filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff); transition: transform .5s var(--ease); }
 .brand:hover img { transform: rotate(-12deg) scale(1.1); }
